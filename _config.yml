@@ -12,7 +12,7 @@ site_theme               : "air" # The available themes options are "default", "
 title                    : "Parastoo Pilevar"
 title_separator          : "-"
 name                     : &name "Parastoo Pilevar"
-description              : &description "Ph.D. student in AI/ML at the University of Maryland"
+description              : &description "Ph.D. student at the University of Maryland"
 url                      : https://parastoopil.github.io
 baseurl                  : ""
 repository               : "parastoopil/parastoopil.github.io"
