@@ -13,6 +13,7 @@
 
     "themes",
     "theme/{{ site.site_theme | default: 'default' | append: '_light' }}",
+    "theme/{{ site.site_theme | default: 'default' | append: '_dark' }}",
 
     "include/mixins",
     "vendor/susy/susy",
@@ -43,20 +44,111 @@
 
 /* Custom styles */
 
-/* Masthead styling - match background color */
-.masthead {
-  background: #fff !important;
-  background-color: #fff !important;
+/* Site colors. Light mode keeps the original look; dark mode follows the
+   visitor's system setting (html[data-theme="dark"]). */
+:root {
+  color-scheme: light;
+  --site-bg: #fff;
+  --site-text: #222;
+  --site-link: #1a8cff;
+  --site-heading-rule: #004965;
+  --site-rule: #ebebeb;
+  --site-divider: #d4d4d4;
+  --site-authors: #444;
+  --site-muted: #666;
+  --site-faint: #888;
+  --site-venue-bg: #e9f3ff;
+  --site-venue-text: #1a6fc4;
+  --site-review-bg: #f1f1f1;
+  --site-review-text: #666;
+  --site-code-bg: #fafafa;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --site-bg: #18191c;
+  --site-text: #e4e5e8;
+  --site-link: #5eabff;
+  --site-heading-rule: #4a5562;
+  --site-rule: #2c2e33;
+  --site-divider: #44474e;
+  --site-authors: #c3c5ca;
+  --site-muted: #9da0a6;
+  --site-faint: #80838a;
+  --site-venue-bg: rgba(94, 171, 255, 0.15);
+  --site-venue-text: #8cc3ff;
+  --site-review-bg: #27292e;
+  --site-review-text: #a6a9af;
+  --site-code-bg: #222428;
+}
+
+/* Feed the site colors into the theme's variables in both modes */
+:root,
+html[data-theme="dark"] {
+  --global-bg-color: var(--site-bg);
+  --global-footer-bg-color: var(--site-bg);
+  --global-text-color: var(--site-text);
+  --global-link-color: var(--site-link);
+  --global-link-color-hover: var(--site-link);
+  --global-link-color-visited: var(--site-link);
+  --global-masthead-link-color: var(--site-link);
+  --global-masthead-link-color-hover: var(--site-link);
+  --global-border-color: var(--site-heading-rule);
+  --global-code-background-color: var(--site-code-bg);
+}
+
+html[data-theme="dark"] {
+  --global-dark-border-color: var(--site-rule);
+  --global-text-color-light: var(--site-muted);
+  --global-code-text-color: var(--site-text);
+  --global-fig-caption-color: var(--site-muted);
+  --global-thead-color: var(--site-review-bg);
+}
+
+body {
+  background-color: var(--site-bg);
+  color: var(--site-text);
+}
+
+a {
+  color: var(--site-link) !important;
+}
+
+/* Masthead: same background as the page, no bottom border */
+.masthead,
+.masthead__menu-item {
+  background: var(--site-bg) !important;
   border-bottom: none !important;
   box-shadow: none !important;
 }
 
 .masthead::after {
-  display: none !important; /* Remove bottom border */
+  display: none !important;
 }
 
-.masthead__menu-item {
-  background-color: #fff !important;
+/* Thin divider between the tabs in the top bar */
+.greedy-nav .visible-links .masthead__menu-item--lg {
+  padding-right: 0;
+}
+
+.greedy-nav .visible-links li + li {
+  position: relative;
+}
+
+.greedy-nav .visible-links li + li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 1px;
+  height: 1.1em;
+  background: var(--site-divider);
+  transform: translateY(-50%);
+}
+
+.page__footer {
+  background-color: var(--site-bg) !important;
+  color: var(--site-text) !important;
 }
 
 /* Slightly smaller fonts */
@@ -107,49 +199,11 @@ h3 {
 
 /* Make sidebar links (Email, GitHub, LinkedIn) match text color, not blue */
 .author__urls a {
-  color: #222 !important;
+  color: var(--site-text) !important;
 }
 
 .author__urls a:hover {
-  color: #1a8cff !important; /* Blue on hover */
-}
-
-/* Force light theme - override all dark mode */
-:root {
-  color-scheme: light !important;
-}
-
-html, html[data-theme="dark"] {
-  --global-bg-color: #fff !important;
-  --background-color: #fff !important;
-  --text-color: #222 !important;
-  --muted-text-color: #6c757d !important;
-  --primary-color: #1a8cff !important;
-  --masthead-background-color: #fff !important;
-  --footer-background-color: #fff !important;
-  --link-color: #1a8cff !important;
-  --border-color: #e0e0e0 !important;
-  background-color: #fff !important;
-  color: #222 !important;
-}
-
-body {
-  background-color: #fff !important;
-  color: #222 !important;
-}
-
-.masthead {
-  background: #fff !important;
-  background-color: #fff !important;
-}
-
-.page__footer {
-  background-color: #fff !important;
-  color: #222 !important;
-}
-
-a {
-  color: #1a8cff !important;
+  color: var(--site-link) !important; /* Blue on hover */
 }
 
 /* Home page publication list */
@@ -159,7 +213,7 @@ a {
 
 .pub {
   padding: 1em 0;
-  border-bottom: 1px solid #ebebeb;
+  border-bottom: 1px solid var(--site-rule);
 }
 
 .pub:first-child {
@@ -173,17 +227,17 @@ a {
 .page__content .pub-title {
   font-weight: 600;
   line-height: 1.4;
-  color: #222;
+  color: var(--site-text);
 }
 
 .page__content .pub-authors {
   margin-top: 0.3em;
   font-size: 0.92em;
-  color: #444;
+  color: var(--site-authors);
 }
 
 .pub-authors strong {
-  color: #222;
+  color: var(--site-text);
 }
 
 .pub-meta {
@@ -198,15 +252,15 @@ a {
 .pub-venue {
   padding: 0.12em 0.6em;
   border-radius: 3px;
-  background: #e9f3ff;
-  color: #1a6fc4;
+  background: var(--site-venue-bg);
+  color: var(--site-venue-text);
   font-weight: 600;
   letter-spacing: 0.01em;
 }
 
 .pub-venue--review {
-  background: #f1f1f1;
-  color: #666;
+  background: var(--site-review-bg);
+  color: var(--site-review-text);
 }
 
 .pub-meta a.pub-link {
@@ -222,13 +276,12 @@ a {
   margin-top: 0.5em;
   font-size: 0.88em;
   line-height: 1.55;
-  color: #666;
+  color: var(--site-muted);
 }
 
 .page__content p.pub-note {
   margin-top: 0.25em;
   font-size: 0.78em !important;
   font-style: italic;
-  color: #888;
+  color: var(--site-faint);
 }
-
