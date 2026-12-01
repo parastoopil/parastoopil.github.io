@@ -10,9 +10,12 @@
 
 <script>
   document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
-  // Force light theme - remove dark theme attribute and set localStorage
-  localStorage.setItem('theme', 'light');
-  document.documentElement.removeAttribute('data-theme');
+  // Follow the visitor's system light/dark setting. Clear the 'light' value
+  // that older versions of this site stored, so it no longer pins light mode.
+  localStorage.removeItem('theme');
+  if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    document.documentElement.setAttribute('data-theme', 'dark');
+  }
 </script>
 
 <!-- For all browsers -->
