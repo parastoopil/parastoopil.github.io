@@ -63,6 +63,9 @@
   --site-review-text: #666;
   --site-code-bg: #fafafa;
   --site-pattern-veil: rgba(255, 255, 255, 0.80);
+  --site-card-bg: rgba(255, 255, 255, 0.94);
+  --site-card-border: rgba(0, 0, 0, 0.07);
+  --site-card-shadow: 0 1px 8px rgba(0, 0, 0, 0.06);
 }
 
 html[data-theme="dark"] {
@@ -82,6 +85,9 @@ html[data-theme="dark"] {
   --site-review-text: #a6a9af;
   --site-code-bg: #222428;
   --site-pattern-veil: rgba(24, 25, 28, 0.88);
+  --site-card-bg: rgba(32, 33, 37, 0.94);
+  --site-card-border: rgba(255, 255, 255, 0.08);
+  --site-card-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
 }
 
 /* Feed the site colors into the theme's variables in both modes */
@@ -212,8 +218,8 @@ h3 {
    Only on wide screens, where the column is a full-height strip. */
 @media screen and (min-width: 1024px) {
   .sidebar {
-    padding-left: 12px;
-    padding-right: 12px !important;
+    padding-left: 6px;
+    padding-right: 6px !important;
     box-sizing: border-box;
     background-image:
       linear-gradient(to right, var(--site-bg) 0, transparent 16px, transparent calc(100% - 16px), var(--site-bg) 100%),
@@ -226,6 +232,50 @@ h3 {
 
   .sidebar .author__urls li {
     white-space: normal;
+  }
+
+  /* Profile card: square photo across the top, then name, bio and links */
+  .sidebar > div[itemscope] {
+    margin-top: 12px;
+    padding: 0 12px 8px;
+    overflow: hidden;
+    background: var(--site-card-bg);
+    border: 1px solid var(--site-card-border);
+    border-radius: 10px;
+    box-shadow: var(--site-card-shadow);
+  }
+
+  .sidebar div.author__avatar {
+    margin: 0 -12px 4px;
+  }
+
+  .sidebar .author__avatar img {
+    display: block;
+    width: 100%;
+    max-width: none;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  /* Slightly larger text in the card */
+  .sidebar .author__name {
+    font-size: 1.1em !important;
+  }
+
+  .sidebar .author__bio {
+    font-size: 1em !important;
+    margin-bottom: 14px;
+  }
+
+  .sidebar .author__urls {
+    font-size: 0.95em;
+  }
+
+  .sidebar .author__urls li {
+    font-size: 0.82em;
   }
 }
 
