@@ -50,36 +50,38 @@
   color-scheme: light;
   --site-bg: #fff;
   --site-text: #222;
-  --site-link: #1a8cff;
+  --site-link: #cf152d;
   --site-heading-rule: #004965;
   --site-rule: #ebebeb;
   --site-divider: #d4d4d4;
   --site-authors: #444;
   --site-muted: #666;
   --site-faint: #888;
-  --site-venue-bg: #e9f3ff;
-  --site-venue-text: #1a6fc4;
+  --site-venue-bg: #fdecef;
+  --site-venue-text: #b3122a;
   --site-review-bg: #f1f1f1;
   --site-review-text: #666;
   --site-code-bg: #fafafa;
+  --site-pattern-veil: rgba(255, 255, 255, 0.80);
 }
 
 html[data-theme="dark"] {
   color-scheme: dark;
   --site-bg: #18191c;
   --site-text: #e4e5e8;
-  --site-link: #5eabff;
+  --site-link: #ff6b78;
   --site-heading-rule: #4a5562;
   --site-rule: #2c2e33;
   --site-divider: #44474e;
   --site-authors: #c3c5ca;
   --site-muted: #9da0a6;
   --site-faint: #80838a;
-  --site-venue-bg: rgba(94, 171, 255, 0.15);
-  --site-venue-text: #8cc3ff;
+  --site-venue-bg: rgba(255, 107, 120, 0.15);
+  --site-venue-text: #ff8f99;
   --site-review-bg: #27292e;
   --site-review-text: #a6a9af;
   --site-code-bg: #222428;
+  --site-pattern-veil: rgba(24, 25, 28, 0.88);
 }
 
 /* Feed the site colors into the theme's variables in both modes */
@@ -203,7 +205,28 @@ h3 {
 }
 
 .author__urls a:hover {
-  color: var(--site-link) !important; /* Blue on hover */
+  color: var(--site-link) !important; /* Red on hover */
+}
+
+/* Left column: faded pattern of the UMD seal, the M and a childhood photo.
+   Only on wide screens, where the column is a full-height strip. */
+@media screen and (min-width: 1024px) {
+  .sidebar {
+    padding-left: 12px;
+    padding-right: 12px !important;
+    box-sizing: border-box;
+    background-image:
+      linear-gradient(to right, var(--site-bg) 0, transparent 16px, transparent calc(100% - 16px), var(--site-bg) 100%),
+      linear-gradient(var(--site-pattern-veil), var(--site-pattern-veil)),
+      url("../../images/sidebar-pattern.png");
+    background-size: auto, auto, 228px 152px;
+    background-position: 0 0, 0 0, center top;
+    background-repeat: repeat;
+  }
+
+  .sidebar .author__urls li {
+    white-space: normal;
+  }
 }
 
 /* Home page publication list */
