@@ -159,6 +159,18 @@ a {
   color: var(--site-text) !important;
 }
 
+/* Footer sits right after the content instead of at the bottom of the
+   window, so short pages and zoomed-out views don't get a gap above it */
+.page__footer {
+  position: relative !important;
+  bottom: auto !important;
+}
+
+body {
+  padding-bottom: 0 !important;
+  margin-bottom: 0 !important;
+}
+
 /* Slightly smaller fonts */
 html {
   font-size: 16px !important; /* Standard base font size */
@@ -214,20 +226,48 @@ h3 {
   color: var(--site-link) !important; /* Red on hover */
 }
 
+/* Slightly larger link icons, centered on the text line */
+.author__urls a > i {
+  font-size: 1.25em;
+  vertical-align: -0.12em;
+}
+
 /* Left column: faded pattern of the UMD seal, the M and a childhood photo.
-   Only on wide screens, where the column is a full-height strip. */
+   Only on wide screens. The column runs from the top bar down to the end of
+   the page content (not the height of the window), so zooming out or a very
+   tall window doesn't leave a long patterned strip beside empty space. */
 @media screen and (min-width: 1024px) {
+  #main {
+    position: relative;
+    min-height: 480px; /* room for the photo and links on short pages */
+  }
+
   .sidebar {
+    /* Same place and width as the theme's window-pinned column, but the
+       column now ends with the content */
+    position: absolute;
+    top: -56px; /* start just under the top bar, as before */
+    bottom: 0;
+    height: auto;
+    width: 15.2542372881vw;
+    overflow: visible;
     padding-left: 6px;
     padding-right: 6px !important;
     box-sizing: border-box;
     background-image:
+      linear-gradient(to bottom, transparent calc(100% - 48px), var(--site-bg) 100%),
       linear-gradient(to right, var(--site-bg) 0, transparent 16px, transparent calc(100% - 16px), var(--site-bg) 100%),
       linear-gradient(var(--site-pattern-veil), var(--site-pattern-veil)),
       url("../../images/sidebar-pattern.png");
-    background-size: auto, auto, 228px 152px;
-    background-position: 0 0, 0 0, center top;
+    background-size: auto, auto, auto, 228px 152px;
+    background-position: 0 0, 0 0, 0 0, center top;
     background-repeat: repeat;
+  }
+
+  /* Photo, name and links stay in view while scrolling, as before */
+  .sidebar > div[itemscope] {
+    position: sticky;
+    top: 98px;
   }
 
   .sidebar .author__urls li {
