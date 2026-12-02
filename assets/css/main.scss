@@ -234,19 +234,9 @@ h3 {
     white-space: normal;
   }
 
-  /* Profile card: square photo across the top, then name, bio and links */
+  /* Square photo across the column, then name, bio and links */
   .sidebar > div[itemscope] {
     margin-top: 12px;
-    padding: 0 12px 8px;
-    overflow: hidden;
-    background: var(--site-card-bg);
-    border: 1px solid var(--site-card-border);
-    border-radius: 10px;
-    box-shadow: var(--site-card-shadow);
-  }
-
-  .sidebar div.author__avatar {
-    margin: 0 -12px 4px;
   }
 
   .sidebar .author__avatar img {
@@ -257,16 +247,24 @@ h3 {
     object-fit: cover;
     padding: 0;
     border: 0;
-    border-radius: 0;
+    border-radius: 8px;
   }
 
-  /* Slightly larger text in the card */
+  /* Larger, bolder text with a soft glow in the page color, so it reads
+     cleanly over the faded pattern without a box */
+  .sidebar .author__content,
+  .sidebar .author__urls {
+    text-shadow: 0 0 3px var(--site-bg), 0 0 6px var(--site-bg), 0 0 10px var(--site-bg);
+  }
+
   .sidebar .author__name {
-    font-size: 1.1em !important;
+    font-size: 1.3em !important;
+    margin-top: 12px;
   }
 
   .sidebar .author__bio {
     font-size: 1em !important;
+    font-weight: 600;
     margin-bottom: 14px;
   }
 
@@ -276,6 +274,7 @@ h3 {
 
   .sidebar .author__urls li {
     font-size: 0.82em;
+    font-weight: 600;
   }
 }
 
