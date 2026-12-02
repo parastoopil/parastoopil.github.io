@@ -251,8 +251,10 @@ h3 {
     height: auto;
     width: 15.2542372881vw;
     overflow: visible;
-    padding-left: 6px;
-    padding-right: 6px !important;
+    /* No side inset: the photo spans the full column and lines up with the
+       name in the top bar */
+    padding-left: 0;
+    padding-right: 0 !important;
     box-sizing: border-box;
     background-image:
       linear-gradient(to bottom, transparent calc(100% - 48px), var(--site-bg) 100%),
