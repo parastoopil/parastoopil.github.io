@@ -326,8 +326,61 @@ h3 {
 }
 
 .pub {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25em;
   padding: 1em 0;
   border-bottom: 1px solid var(--site-rule);
+}
+
+/* Figure from the paper, left of the text; opens full size when clicked. */
+.page__content a.pub-thumb {
+  flex: 0 0 34%;
+  max-width: 240px;
+  aspect-ratio: 4 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 6px;
+  background: #fff;
+  border: 1px solid var(--site-rule);
+  border-radius: 6px;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.pub-thumb img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.pub-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+@media (max-width: 600px) {
+  .pub {
+    flex-direction: column;
+    gap: 0.75em;
+  }
+
+  .page__content a.pub-thumb {
+    flex: none;
+    width: 100%;
+    max-width: 100%;
+    aspect-ratio: auto;
+    max-height: 260px;
+  }
+
+  .pub-thumb img {
+    max-height: 246px;
+  }
 }
 
 .pub:first-child {
