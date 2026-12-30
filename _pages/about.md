@@ -53,7 +53,7 @@ Broadly, my goal is to bridge model understanding, algorithm design, and efficie
     <img src="/images/publications/breaking-the-even-split.png" alt="Histogram of post-GELU activations: most values sit in a narrow negative lobe, while the positive side spans a much wider range." loading="lazy">
   </a>
   <div class="pub-body">
-    <div class="pub-title">Breaking the Even Split: Code Allocation for 4-Bit Post-GELU Quantization in Transformers</div>
+    <div class="pub-title">Breaking the Even Split: Code Allocation for Post-GELU Quantization in Transformers</div>
     <div class="pub-authors">H. Yaghoubi, <strong>P. Pilevar</strong>, Y. Chen, A. Bali, A. Bawa, M. Lin</div>
     <div class="pub-meta">
       <span class="pub-venue pub-venue--review">Submitted to CVPR 2027</span>
