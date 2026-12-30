@@ -21,7 +21,7 @@ Broadly, my goal is to bridge model understanding, algorithm design, and efficie
 
 <div class="pub">
   <a class="pub-thumb" href="/images/publications/activ.png" target="_blank" rel="noopener">
-    <img src="/images/publications/activ.png" alt="ACTIV overview: the video is encoded once, spatial and temporal negatives are built by averaging the encoded tokens, and the language model's logits are corrected to favor video-supported words." loading="lazy">
+    <img src="/images/publications/activ.png" alt="ACTIV overview: video language models can get wrong where objects are and when events happen. Other methods re-encode weakened copies of the video, while ACTIV encodes the video once and weakens the where and when information in its tokens before contrastive decoding." loading="lazy">
   </a>
   <div class="pub-body">
     <div class="pub-title">ACTIV: Reducing Spatiotemporal Hallucinations in Video Language Models through Token Interventions</div>
