@@ -28,7 +28,7 @@ Broadly, my goal is to bridge model understanding, algorithm design, and efficie
     <div class="pub-authors">H. Yaghoubi, <strong>P. Pilevar</strong>, R. Gupta, M. Lin</div>
     <div class="pub-meta">
       <span class="pub-venue">ICLR 2027</span>
-      <a class="pub-link" href="https://openreview.net/forum?id=F2gOqJNszb">OpenReview</a>
+      <a class="pub-link" href="https://openreview.net/forum?id=F2gOqJNszb">Paper</a>
     </div>
     <div class="pub-desc">A training-free contrastive decoding framework that builds spatial and temporal negatives directly from already-computed visual tokens, reducing spatiotemporal hallucinations in video language models with lower latency than re-encoding-based methods.</div>
   </div>
